@@ -12,7 +12,7 @@ jobs:
   test:
     strategy:
       matrix:
-        go: [stable]
+        go: [oldstable, stable]
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:

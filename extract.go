@@ -195,8 +195,10 @@ func typeKey(t types.Type) string {
 var wellKnown = map[string]Type{
 	"time.Time":                {Kind: KindString, Format: "date-time"},
 	"encoding/json.RawMessage": {Kind: KindAny},
-	"encoding/json.Number":     {Kind: KindNumber},
-	"math/big.Int":             {Kind: KindNumber, Format: "int"},
+	// Since Go 1.27, json.RawMessage is built on jsontext.Value.
+	"encoding/json/jsontext.Value": {Kind: KindAny},
+	"encoding/json.Number":         {Kind: KindNumber},
+	"math/big.Int":                 {Kind: KindNumber, Format: "int"},
 
 	// MongoDB ObjectIDs marshal as a 24-character hex string.
 	"go.mongodb.org/mongo-driver/bson/primitive.ObjectID": {Kind: KindString, Format: "objectid"},
@@ -206,6 +208,11 @@ var wellKnown = map[string]Type{
 func (x *extractor) typeOf(t types.Type) *Type {
 	switch tt := t.(type) {
 	case *types.Alias:
+		if wk, ok := wellKnown[types.TypeString(tt, nil)]; ok {
+			c := wk
+			c.GoType = types.TypeString(tt, nil)
+			return &c
+		}
 		return x.typeOf(types.Unalias(tt))
 
 	case *types.Named:
