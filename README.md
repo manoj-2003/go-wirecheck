@@ -22,6 +22,8 @@ INFO       api.Order.notes   field-added         field "notes" was added
 
 ## Install
 
+Requires Go 1.26 or newer.
+
 ```sh
 go install github.com/manoj-2003/go-wirecheck/cmd/wirecheck@latest
 ```
@@ -156,8 +158,9 @@ for _, c := range wirecheck.Diff(old, cur) {
 
 ## Limitations
 
+- Checks the JSON **shape**, not the values. A change in meaning with the same shape (a price changing from rupees to paise, a date switching time zones) is not detected; use snapshot or contract tests for that.
 - Follows `encoding/json` (v1). `encoding/json/v2` has different defaults, such as case-sensitive matching.
-- Does not know whether a type is a request or a response, so severities are the same for both directions.
+- Request bodies get request-specific severities only when found through an endpoint. A plain struct type is checked as a response.
 - Cannot see inside custom `MarshalJSON` / `UnmarshalJSON` implementations.
 - Map key types are not compared.
 
