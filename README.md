@@ -54,10 +54,10 @@ Exit status: `0` no change at or above `-fail-on`, `1` such a change was found,
 ### GitHub Actions
 
 ```yaml
-- uses: actions/checkout@v4
+- uses: actions/checkout@v5
   with:
     fetch-depth: 0          # wirecheck needs the base revision
-- uses: actions/setup-go@v5
+- uses: actions/setup-go@v6
   with:
     go-version: stable
 - run: go install github.com/manoj-2003/go-wirecheck/cmd/wirecheck@latest
